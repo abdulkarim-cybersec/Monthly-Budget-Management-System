@@ -1,7 +1,200 @@
-<Solution>
-  <Configurations>
-    <Platform Name="x64" />
-    <Platform Name="x86" />
-  </Configurations>
-  <Project Path="ITC Lab Project _ monthly budge management system/ITC Lab Project _ monthly budge management system.vcxproj" Id="c9802b22-7f01-43b7-b2fa-142ef71eed10" />
-</Solution>
+#include<iostream>
+using namespace std;
+int main()
+{
+
+	cout << "    ======================" << endl;
+	cout << "\tMONTHLY BUDGET" << endl;
+	cout << "\t  MANAGEMENT" << endl;
+	cout << "\t   SYSTEM" << endl;
+	cout << "    ======================" << endl;
+	cout << "\n";
+	cout << "THIS SYSTEM WILL HELP YOU CHECK AND SAVE:\n1.EXPENSES\n2.SAVINGS\n3.INVESMENTS. " << endl;
+	cout << "FROM THE TOTAL BUDGET YOU ENTERED." << endl;
+	cout << "\n";
+	cout << "    ======================" << endl;
+	cout << "    ----------------------" << endl;
+	cout << "    ======================" << endl;
+	cout << "\n";
+	cout << "START.\n";
+	cout << "======" << endl;
+	system("pause");
+	int budget;
+	cout << "\n";
+	cout << "Please Enter your monthly budget(In Pakistani Rupees): RS. ";
+	cin >> budget;
+	if (budget > 0) {
+		cout << endl;
+		int num;
+		cout << "Press the following for the action:" << endl;
+		cout << ".1 TO START.\n.2 TO EXIT." << endl;
+		cout << "Please enter digit what you want to do:";
+		cin >> num;
+		cout << endl;
+		switch (num)
+		{
+		case 1:
+		{
+			cout << "\n";
+			cout << ":EXPENSES:" << endl;
+			cout << "\n";
+			int rent;
+			cout << "Enter your monthly rent                                                 : RS. ";
+			cin >> rent;
+			cout << "\n";
+			int bill;
+			cout << "Enter total  amount for bills                                      :      RS. ";
+			cin >> bill;
+			cout << endl;
+			int grocery;
+			cout << "Enter total amount for grocery                                          : RS. ";
+			cin >> grocery;
+			cout << endl;
+			int exp;
+			cout << "Enter total amount for travelling/transport                             : RS. ";
+			cin >> exp;
+			cout << endl;
+			int fun;
+			cout << "Enter total amount for fun activity                                     : RS. ";
+			cin >> fun;
+			cout << endl;
+			int subscriptions;
+			cout << "Enter total amount for online and offline subscriptions (including gym) : RS. ";
+			cin >> subscriptions;
+			cout << endl;
+			int texpense;
+			texpense = rent + bill + fun + grocery + subscriptions + exp;
+			int left_budget;
+			if (texpense < budget) {
+				cout << "========================================================" << endl;
+				cout << "Your total expense is                  : RS. " << texpense << endl;
+				left_budget = budget - texpense;
+				cout << "Your total budget left after expense   : RS. " << left_budget << endl;
+				cout << "========================================================" << endl;
+			}
+			else
+			{
+				cout << "Either you enter wrong budget or expenses because expenses are more than your budget." << endl;
+			}
+			cout << "\n";
+			system("pause");
+			cout << "\n";
+			cout << "SAVINGS:";
+			cout << "\n";
+			int emergency;
+			cout << "Enter total amount for emergency savings                           : RS. ";
+			cin >> emergency;
+			cout << endl;
+			int personal;
+			cout << "Enter total amount for personal savings                            : RS. ";
+			cin >> personal;
+			cout << endl;
+			int education;
+			cout << "Enter total amount for education savings(if not enter zero '0')    : RS. ";
+			cin >> education;
+			cout << endl;
+			int future;
+			cout << "Enter total amount for future savings                              : RS. ";
+			cin >> future;
+			cout << endl;
+			int bussiness;
+			cout << "Enter total amount for bussiness savings(if not enter zero '0')    : RS. ";
+			cin >> bussiness;
+			cout << endl;
+			int tsavings;
+			tsavings = emergency + personal + education + future + bussiness;
+			int expense_savings;
+			expense_savings = texpense + tsavings;
+			int l_l_budget;
+			if (expense_savings < budget)
+			{
+				cout << "============================================================" << endl;
+				cout << "Your total savings are                       : RS. " << tsavings << endl;
+				cout << "Total amount you already spend               : RS. " << expense_savings << endl;
+				l_l_budget = budget - expense_savings;
+				cout << "Total amount left after expenses and savings : RS. " << l_l_budget << endl;
+				cout << "============================================================" << endl;
+			}
+			else
+			{
+				cout << "Either you enter wrong budget or savings because the sum of savings and expense is more than your budget." << endl;
+			}
+			system("pause");
+			cout << "\n";
+			cout << "INVESTMENTS:" << endl;
+			cout << "\n";
+			int investments;
+			cout << "Enter the amount you add to your investments   : RS. ";
+			cin >> investments;
+			cout << endl;
+			int invest_expense_savings;
+			invest_expense_savings = investments + expense_savings;
+			int l_l_l_budget;
+			l_l_l_budget = budget - invest_expense_savings;
+			if (invest_expense_savings < budget)
+			{
+				cout << "\n";
+				cout << "===================================================================" << endl;
+				cout << "Total investments                                          :RS. " << investments<< endl;
+				cout << "Your total spendings are                                   : RS. " << invest_expense_savings << endl;
+				cout << "Total amount left after expenses,savings and investments   : RS. " << l_l_l_budget << endl;
+				cout << "===================================================================" << endl;
+			}
+			else
+			{
+				cout << "\n";
+				cout << "Either the budget is wrong or you enter the expense,savings and investments are more than the budget.";
+			}
+			system("pause");
+			cout << "\n";
+			cout << "  =================================" << endl;
+			cout << "        MONTHLY BUDGET REPORT   " << endl;
+			cout << "  =================================" << endl;
+			cout << "\n";
+			cout << "TOTAL BUDGET          : RS. " << budget << endl;
+			cout << "\n";
+			cout << "TOTAL EXPENSES        : RS. " << texpense << endl;
+			cout << "TOTAL SAVINGS         : RS. " << tsavings << endl;
+			cout << "TOTAL INVESTMENTS     : RS. " << investments << endl;
+			cout << "\n";
+			cout << "  ---------------------------------" << endl;
+			cout << "REMAINING BALANCE     :  RS. " << l_l_l_budget << endl;
+			cout << "  =================================" << endl;
+			cout << "\n";
+			cout << "       THANK YOU FOR USING" << endl;
+			cout << "        OUR BUDGET SYSTEM" << endl;
+			cout << "\n";
+			cout << "  =================================" << endl;
+			cout << "\n";
+
+			break;
+		}
+		case 2:
+		{
+			cout << "=================================" << endl;
+			cout << "EXIT" << endl;
+			cout << "Restart the system to redo" << endl;
+			cout << "=================================" << endl;
+			break;
+		}
+		default: {
+
+			cout << "=================================" << endl;
+			cout << "\n YOU ENTER THE WRONG CASE." << endl;
+			cout << "\n Restart the system to redo.";
+			cout << "=================================" << endl;
+		}
+		}
+	}
+	else
+	{
+
+		cout << "=================================" << endl;
+		cout << "\n";
+		cout << "Your budget is insufficient." << endl;
+		cout << "Either you enter zero or value samller than zero." << endl;
+		cout << "Restart the system to redo." << endl;
+		cout << "=================================" << endl;
+	}
+	return 0;
+}
